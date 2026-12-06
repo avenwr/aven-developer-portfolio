@@ -2,47 +2,51 @@
 
 **A coach-controlled assessment, programming and review platform for Aven Fitness.**
 
-## The problem
+## Problem
 
-Online coaching requires more than workout logging. Assessment evidence, exercise selection, client feedback and program decisions need a connected workflow without duplicating the workout delivery platform.
+An online coach needs to connect movement assessments, client check-ins, exercise knowledge, program decisions and subsequent review without duplicating the workout delivery system. Generic workout tracking alone does not capture the reasoning behind changes to a client's program.
 
-## The solution
+## Solution
 
-Aven Fitness Coaching provides separate coach and client experiences, assessment submissions, structured movement observations, coach reasoning notes, exercise knowledge, program drafts, explicit coach approval and longitudinal review. PT Distinction remains the workout delivery and execution system.
+Aven Fitness Coaching brings the coaching workflow into a dedicated workspace. It supports separate coach and client experiences, assessment evidence, program drafts, approval, check-ins and longitudinal decision support. Workout delivery and execution remain in a separate existing platform, PT Distinction.
 
-## Technology
+### Key capabilities
 
-Next.js App Router, TypeScript, Tailwind CSS, Supabase Auth, PostgreSQL and Storage, Vercel, GitHub.
+- Client onboarding, assessment submission and coach review.
+- Structured movement observations and private coach reasoning notes.
+- Exercise knowledge with field-level provenance and governed programming rules.
+- Client-specific program drafts, coach review and explicit approval.
+- Longitudinal coaching context across assessment, programming and progress workflows.
 
-## Conceptual architecture
+## Architecture (conceptual)
 
 ```mermaid
 flowchart TD
-  C[Client portal] --> E[Assessment and check-in evidence]
-  T[Coach portal] --> E
-  E --> R[Coach review and decision support]
-  K[Governed exercise knowledge] --> R
-  R --> D[Program draft]
-  D --> H[Human coach approval]
-  H --> P[Manual workout delivery handoff]
-  P --> F[Feedback and reassessment]
-  F --> R
+    C[Client portal] --> A[Assessment and check-in evidence]
+    T[Coach portal] --> A
+    A --> R[Coach review and decision support]
+    E[Governed exercise knowledge] --> R
+    R --> D[Program draft]
+    D --> H[Human coach approval]
+    H --> P[Manual workout delivery handoff]
+    P --> F[Client feedback and reassessment]
+    F --> R
 ```
+
+**Stack:** Next.js App Router, TypeScript, Tailwind CSS, Supabase Auth / PostgreSQL / Storage, Vercel, GitHub.
 
 ## Engineering decisions
 
-- Separate coaching decisions from workout execution.
-- Track exercise-library provenance and govern how evidence informs draft programming.
-- Keep approval, delivery and consequential decisions under coach control.
-- Keep internal reasoning private and avoid treating missing evidence as medical clearance.
-- Use separate staging and production environments, versioned migrations, automated checks and release verification.
+The system separates coaching decisions from workout execution. Exercise-library evidence informs draft generation, while the coach retains approval and delivery authority. Missing required evidence is not treated as reassurance or medical clearance. The architecture avoids automatic publishing and does not present internal coach reasoning to clients.
 
-## Development milestone
+Development includes versioned database changes, automated checks, separate staging and production resources, and documented release verification. These are design and engineering practices, not a claim of independently certified security or clinical efficacy.
 
-The December 6, 2026 repository and deployment review confirmed a READY Vercel production deployment corresponding to GitHub PR #981. This is a pull request identifier, not a count of merged changes or users.
+## Development evidence
+
+As of the December 6, 2026 review, the latest production deployment record was READY and corresponded to a GitHub merge associated with PR #981. This is a pull request identifier, not a count of merged changes or customers.
 
 ## Next focus
 
-Refine coaching decision support, usability and evidence-based program review while maintaining human approval.
+Continue refining coaching decision support, usability and evidence-based program review, with human approval remaining central.
 
 [Back to portfolio](../README.md)
